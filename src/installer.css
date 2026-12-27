@@ -1,0 +1,114 @@
+/* Trình cài đặt Apps Script 5 bước */
+.ins { border: 1.5px solid var(--border); border-radius: 22px; background: #f7faff; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.ins-top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.ins-top small { display: block; margin-top: 2px; }
+.ins-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.ins-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ins-step { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 12px 14px; }
+.ins-step.done { border-color: #86d9a8; background: #f0fbf4; }
+.ins-head { display: flex; align-items: center; gap: 8px; color: var(--fg); }
+.ins-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; font-size: 0.9rem; }
+.ins-step.done .ins-n { background: #129a4b; }
+.ins-body { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin: 8px 0 0 36px; font-size: 0.95rem; }
+.ins-body p { margin: 0; }
+.ins-body .input { width: 100%; }
+.ins-body .row { width: 100%; }
+.ins-body ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.ins-body kbd { padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--muted); font: inherit; font-size: 0.85em; font-weight: 700; white-space: nowrap; }
+.ins-ok { color: #0b6a33; font-weight: 700; overflow-wrap: anywhere; }
+.ins-path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ins-chip { display: inline-block; padding: 2px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 0.88rem; white-space: nowrap; }
+.ins-chip.go { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ins-then { color: var(--muted-fg); font-weight: 800; }
+.ins .alert { width: 100%; }
+@media (max-width: 560px) { .ins-body { margin-left: 0; } }
+
+/* Thẻ trạng thái kết nối và khối sao lưu ở trang Cài đặt */
+.conn-ok { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; border: 1.5px solid #86d9a8; background: #f0fbf4; color: #0b6a33; font-weight: 700; }
+.conn-off { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; border: 1.5px solid #f0b740; background: var(--warn-bg); color: var(--warn-fg); font-weight: 700; }
+.backup-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.backup-grid > div { border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; background: #fff; }
+.backup-grid p { margin: 0; }
+
+.ins-code { height: 120px; font-family: var(--font-body); font-size: 0.75rem; white-space: pre; resize: vertical; }
+
+/* Tự lưu vào thư mục trên máy */
+.folder-box { border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; background: #f7faff; }
+.folder-box > .row.between, .folder-box > .conn-ok, .folder-box > .conn-off, .folder-box > .alert { width: 100%; }
+.folder-box .conn-off { flex-wrap: wrap; }
+#tu-cap-nhat, #cai-dat-5-buoc { scroll-margin-top: 84px; }
+/* Lỗi gốc của Google có chuỗi dài không dấu cách (ACCESS_TOKEN_SCOPE_INSUFFICIENT, link console…): cho ngắt dòng, không làm tràn ngang trên điện thoại */
+.folder-box .alert, .folder-box .move-steps, .scope-fix { overflow-wrap: anywhere; min-width: 0; }
+/* Hướng dẫn cấp quyền tự cập nhật (2 cách) */
+.scope-fix { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1.5px solid var(--border); line-height: 1.55; }
+.scope-fix ol { margin: 6px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.scope-fix .alert { margin-top: 6px; } /* mở từ thông báo: tiêu đề khối không bị thanh trên che */
+
+/* Bảng hướng dẫn từng bước ở trang quản trị */
+.guide > summary { cursor: pointer; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; list-style: none; }
+.guide > summary::-webkit-details-marker { display: none; }
+.guide-list { margin: 0; padding: 0; list-style: none; counter-reset: g; display: flex; flex-direction: column; gap: 8px; }
+.guide-list > li { counter-increment: g; position: relative; padding: 10px 12px 10px 48px; border-radius: 14px; border: 1.5px solid var(--border); background: #fff; line-height: 1.5; }
+.guide-list > li::before { content: counter(g); position: absolute; left: 12px; top: 10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--muted); color: var(--muted-fg); font-weight: 800; font-size: 0.85rem; }
+.guide-list > li.now { border-color: var(--primary); background: var(--primary-soft); }
+.guide-list > li.now::before { background: var(--primary); color: #fff; }
+.guide-list > li.done { border-color: #86d9a8; background: #f0fbf4; }
+.guide-list > li.done::before { content: '✓'; background: #129a4b; color: #fff; }
+.guide-list code { overflow-wrap: anywhere; }
+
+/* Bước 1: thư mục đã lưu */
+.ins-saved { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1.5px solid #86d9a8; }
+.ins-saved span { display: flex; flex-direction: column; min-width: 0; }
+.ins-saved small { color: var(--muted-fg); font-weight: 700; }
+.ins-saved a, .ins-saved code { overflow-wrap: anywhere; font-weight: 700; }
+
+/* Bảng soát từng điều kiện liên kết ở bước 5 */
+.ins-checks { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.ins-checks li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; line-height: 1.4; }
+.ins-checks small { color: var(--muted-fg); font-weight: 600; overflow-wrap: anywhere; }
+.ins-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--muted); color: var(--muted-fg); margin-top: 1px; }
+.ins-checks li.ok { border-color: #86d9a8; background: #f0fbf4; }
+.ins-checks li.ok .ins-mark { background: #129a4b; color: #fff; }
+.ins-checks li.run .ins-mark { background: var(--primary-soft); color: var(--primary); }
+.ins-checks li.fail { border-color: #ef9a9a; background: #fff1f1; }
+.ins-checks li.fail .ins-mark { background: #dc2626; color: #fff; }
+.ins-checks li.fail small { color: #991b1b; display: block; }
+.ins-checks li.wait { opacity: 0.6; }
+.ins-linked { width: 100%; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: 16px; border: 1.5px solid #86d9a8; background: #f0fbf4; }
+.ins-linked > b { display: inline-flex; align-items: center; gap: 6px; color: #0b6a33; }
+.ins-linked dl { margin: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 14px; }
+.ins-linked dt { font-size: 0.78rem; color: var(--muted-fg); font-weight: 700; }
+.ins-linked dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.ins-top .btn.sm { margin-left: auto; }
+
+/* Trạng thái tệp gộp ở hai nơi lưu */
+.snap-grid { width: 100%; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.snap-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--border); background: #fff; }
+.snap-card small { font-weight: 700; color: var(--muted-fg); }
+.snap-card span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; overflow-wrap: anywhere; flex-wrap: wrap; }
+.snap-card.ok { border-color: #86d9a8; background: #f0fbf4; color: #0b6a33; }
+.snap-card.bad { border-color: #f0b740; background: var(--warn-bg); color: var(--warn-fg); }
+.snap-card.off { color: var(--muted-fg); }
+
+/* Trang Cài đặt gọn: mục gập, hộp cập nhật một nút, thanh lưu */
+.fold { border: 1.5px solid var(--border); border-radius: 16px; background: #fff; scroll-margin-top: 96px; }
+.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 48px; padding: 10px 14px; font-weight: 700; border-radius: 16px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { background: var(--primary-soft); }
+.fold > summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.fold > summary > svg { flex: none; }
+.fold > summary .chev { color: var(--muted-fg); transition: transform 0.15s ease; }
+.fold[open] > summary .chev { transform: rotate(90deg); }
+.fold[open] > summary { border-bottom: 1.5px solid var(--border); border-radius: 16px 16px 0 0; }
+.fold-note { margin-left: auto; font-weight: 600; color: var(--muted-fg); text-align: right; overflow-wrap: anywhere; }
+.fold-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.fold-body > .ins, .fold-body > .folder-box { border: 0; padding: 0; background: none; }
+.fold-body .move-steps { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .fold > summary .chev { transition: none; } }
+@media (max-width: 560px) { .fold > summary > span { flex: 1 1 0; min-width: 0; } .fold-note { margin-left: 28px; flex: 1 1 100%; text-align: left; } }
+.conn-ok, .conn-off { flex-wrap: wrap; }
+.conn-ok .grow { flex: 1 1 200px; }
+.upd-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 16px; border: 1.5px solid #f0b740; background: var(--warn-bg); color: var(--warn-fg); }
+.upd-box .grow { flex: 1 1 260px; }
+.upd-box small { display: block; margin-top: 4px; }
+.save-bar { position: sticky; bottom: 12px; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 14px; border-radius: 18px; background: #fff; border: 1.5px solid var(--primary); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18); font-weight: 700; }
